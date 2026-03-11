@@ -1,0 +1,24 @@
+class Solution:
+    def inversionCount(self, arr):
+        n = len(arr)
+        # Temporary array for merging to avoid repeated allocations
+        temp_arr = [0] * n
+        return self._merge_sort(arr, temp_arr, 0, n - 1)
+
+    def _merge_sort(self, arr, temp_arr, left, right):
+        inv_count = 0
+        if left < right:
+            mid = (left + right) // 2
+
+            # Count inversions in the left half
+            inv_count += self._merge_sort(arr, temp_arr, left, mid)
+            # Count inversions in the right half
+            inv_count += self._merge_sort(arr, temp_arr, mid + 1, right)
+            # Count split inversions during the merge process
+            inv_count += self._merge(arr, temp_arr, left, mid, right)
+            
+        return inv_count
+
+    def _merge(self, arr, temp_arr, left, mid, right):
+        i = left      # Starting index for left subarray
+        j = mid + 1   # St
